@@ -4,10 +4,6 @@ import 'cash_payment.dart';
 import 'qris_payment.dart';
 
 class Payment extends StatelessWidget {
-  final Map<String, dynamic> court;
-  final int grandTotal;
-  final String? duration;
-  final DateTime date;
   const Payment({
     Key? key,
     required this.court,
@@ -15,6 +11,11 @@ class Payment extends StatelessWidget {
     required this.duration,
     required this.date
   });
+
+  final Map<String, dynamic> court;
+  final DateTime date;
+  final String? duration;
+  final int grandTotal;
 
   @override
   Widget build(BuildContext context) {

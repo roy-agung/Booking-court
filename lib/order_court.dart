@@ -4,18 +4,19 @@ import 'package:intl/intl.dart';
 import "payment.dart";
 
 class OrderCourt extends StatelessWidget {
-  final Map<String, dynamic> court;
-  final int total;
-  final String? duration;
-  final double serviceFeePercentage = 0.10;
-  final DateTime date = DateTime.now(); // Tambahkan ini di bawah properti lainnya
   OrderCourt({
     Key? key,     
     required this.court, 
     required this.total, 
     required this.duration,
     }): super(key: key);
-  
+
+  final Map<String, dynamic> court;
+  final DateTime date = DateTime.now(); // Tambahkan ini di bawah properti lainnya
+  final String? duration;
+  final double serviceFeePercentage = 0.10;
+  final int total;
+
   //getter untuk mendapatkan nilai service fee
   int get serviceFee {
     return(total * serviceFeePercentage).round();
@@ -25,7 +26,7 @@ class OrderCourt extends StatelessWidget {
   int get grandTotal {
     return total + serviceFee;
   }
-  
+
   String formatRupiah(int amount) {
   NumberFormat rupiah = NumberFormat.currency(
     locale: 'id', 

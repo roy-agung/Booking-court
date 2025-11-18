@@ -3,10 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class QrisPayment extends StatelessWidget {
-  final int grandTotal;
   const QrisPayment({
     super.key, 
     required this.grandTotal});
+
+  final int grandTotal;
 
     String formatRupiah(int amount) {
       NumberFormat rupiah = NumberFormat.currency(

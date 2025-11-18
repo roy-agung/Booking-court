@@ -3,21 +3,24 @@ import 'package:google_fonts/google_fonts.dart';
 import 'order_court.dart';
 
 class PaketDurasi extends StatefulWidget {
-  final Map<String, dynamic>? court;
   const PaketDurasi({super.key, this.court});
+
+  final Map<String, dynamic>? court;
 
   @override
   State<PaketDurasi> createState() => _PaketDurasiState();
 }
 
 class _PaketDurasiState extends State<PaketDurasi> {
-  //pilihan durasi (Jam)
-  final List<int> durations = [1, 2, 3];
   final Map<int, String> description = {
     1: 'Perfect for training',
     2: 'Best value for groups',
     3: 'Great for tournaments',
   }; 
+
+  //pilihan durasi (Jam)
+  final List<int> durations = [1, 2, 3];
+
   int selected = 1;
 
   // Ambil harga per jam dari court (pastikan ada priceValue)
@@ -33,12 +36,13 @@ class _PaketDurasiState extends State<PaketDurasi> {
   // default if nothing provided
   return 50000;
 }
+
   String formatRupiah(int value) {
     //farmat sederhana : 50000 -> Rp 50.000'
     final s = value.toString();
     return 'Rp ' + s.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => '.');
   }
-  
+
   @override
   Widget build(BuildContext context) {
     final title = widget.court?['title'] ?? 'Package Duration';

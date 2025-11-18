@@ -13,9 +13,9 @@ class CashPayment extends StatelessWidget {
     }) : super(key: key);
 
   final Map<String, dynamic> court;
+  final DateTime date;
   final String? duration;
   final int grandTotal;
-  final DateTime date;
 
   String formatDate(DateTime date) {
     final DateFormat formatter = DateFormat('dd-MMM-yy');
